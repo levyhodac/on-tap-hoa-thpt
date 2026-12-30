@@ -27,16 +27,15 @@
       font-family: var(--font-family);
       font-size: var(--base-size);
       background-color: var(--bg);
-      background-size: contain;
+      background-size: cover;
       background-repeat: no-repeat;
-      background-position: center bottom;
+      background-position: center center;
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* Tự động tối ưu khi mở trên điện thoại */
     @media (max-width: 768px) {
       body {
         background-size: cover;
@@ -44,6 +43,7 @@
         background-attachment: scroll;
       }
     }
+
     /* LOGIN */
     .login-wrap {
       min-height: 100vh;
@@ -70,6 +70,7 @@
       margin-bottom: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
       background: #fff;
+      display: inline-block;
     }
     .login-card h1 { font-size: 1.55em; margin-bottom: 6px; color: var(--primary); }
     .login-card p { font-size: 1em; color: var(--muted); margin-bottom: 20px; }
@@ -130,12 +131,13 @@
       gap: 10px;
     }
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       border-radius: 50%;
       background: #fff;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
     .brand { font-weight: 800; font-size: 1.25em; color: var(--primary); }
     .user-info { display: flex; align-items: center; gap: 8px; font-size: 0.93em; flex-wrap: wrap; }
@@ -160,6 +162,57 @@
       white-space: nowrap;
     }
     .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Nút Menu cho điện thoại (ẩn trên PC) */
+    .mobile-menu-bar {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-bar {
+        display: flex;
+        padding: 4px 20px 10px;
+        justify-content: flex-start;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      nav.tabs {
+        display: none;
+        flex-direction: column;
+        padding: 0 20px 12px;
+        gap: 4px;
+      }
+      nav.tabs.open {
+        display: flex;
+      }
+      .tab-btn {
+        text-align: left;
+        border-bottom: none;
+        border-left: 3px solid transparent;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: rgba(241, 245, 249, 0.7);
+      }
+      .tab-btn.active {
+        border-bottom: none;
+        border-left-color: var(--primary);
+        background: #dbeafe;
+      }
+    }
 
     /* MAIN */
     main { max-width: 1360px; margin: 20px auto; padding: 0 20px 40px; }
@@ -338,7 +391,7 @@
       background: #fff;
       color: #0f172a;
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
@@ -363,53 +416,59 @@
     .swatch.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29,78,216,0.2); }
     .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); display: inline-block; }
 
-    /* Nút Menu cho điện thoại (ẩn trên PC) */
-    .mobile-menu-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
+    /* THUMBNAIL GALLERY FOR BACKGROUNDS */
+    .bg-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
     }
-
-    /* Giao diện Smartphone */
-    @media (max-width: 768px) {
-      .mobile-menu-bar {
-        padding: 6px 20px 10px;
-        display: flex;
-        justify-content: flex-start;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-      nav.tabs {
-        display: none; /* Ẩn mặc định */
-        flex-direction: column;
-        padding: 0 20px 12px;
-        gap: 4px;
-      }
-      nav.tabs.open {
-        display: flex; /* Mở khi bấm nút */
-      }
-      .tab-btn {
-        text-align: left;
-        border-bottom: none;
-        border-left: 3px solid transparent;
-        border-radius: 6px;
-        padding: 10px 12px;
-        background: rgba(241, 245, 249, 0.7);
-      }
-      .tab-btn.active {
-        border-bottom: none;
-        border-left-color: var(--primary);
-        background: #dbeafe;
-      }
+    @media (max-width: 480px) {
+      .bg-thumb-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .bg-thumb {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: 0.15s;
+      text-align: center;
+      padding: 0;
+    }
+    .bg-thumb:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .bg-thumb.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+    .bg-thumb img, .bg-thumb .bg-none-box {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      display: block;
+    }
+    .bg-thumb .bg-none-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+    .bg-thumb span {
+      display: block;
+      padding: 5px 4px;
+      font-size: 0.8em;
+      font-weight: 600;
+      color: #0f172a;
+      background: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   </style>
 </head>
@@ -418,7 +477,7 @@
   <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
-      <img src="logo.png" alt="Logo" class="login-logo" onerror="this.style.display='none'" />
+      <img src="logo.png" alt="Logo" class="login-logo" />
       <h1 id="loginTitle">Ôn tập Hóa học THPT</h1>
       <p>Đăng nhập bằng Email và Mã PIN được giáo viên cấp để bắt đầu học.</p>
       <div class="form-group">
@@ -439,7 +498,7 @@
     <header>
       <div class="header-inner">
         <div class="brand-wrap">
-          <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
+          <img src="logo.png" alt="Logo" class="brand-logo" />
           <div class="brand" id="webTitle">Ôn tập Hóa học THPT</div>
         </div>
         <div class="user-info">
@@ -448,7 +507,13 @@
           <button class="btn btn-outline" onclick="logout()">Đăng xuất</button>
         </div>
       </div>
-      <nav class="tabs">
+
+      <!-- NÚT MENU CHO ĐIỆN THOẠI -->
+      <div class="mobile-menu-bar">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+      </div>
+
+      <nav class="tabs" id="mainNav">
         <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Trang chủ</button>
         <button class="tab-btn" data-tab="lithuyet" onclick="switchTab('lithuyet')">Lí thuyết</button>
         <button class="tab-btn" data-tab="baitap" onclick="switchTab('baitap')">Bài tập ôn tập</button>
@@ -601,15 +666,8 @@
       </div>
 
       <div class="form-group">
-        <label>Hoặc chọn ảnh nền</label>
-        <select id="bgImgSelect" onchange="const opt = this.options[this.selectedIndex]; setBg(opt.dataset.color || '#f1f5f9', this.value)">
-          <option value="" data-color="#f1f5f9">-- Không dùng ảnh nền --</option>
-          <option value="main bg 1.jpg" data-color="#e8e4dc">Hóa học vintage</option>
-          <option value="main bg 2.jpg" data-color="#d8eef8">Sóng nước xanh</option>
-          <option value="main bg 3.jpg" data-color="#f5f0e6">Snoopy đọc sách</option>
-          <option value="main bg 4.jpg" data-color="#fae3e1">Bàn học hồng</option>
-          <option value="main bg 5.jpg" data-color="#f4f1ea">Bé mèo gục máy tính</option>
-        </select>
+        <label>Hoặc chọn ảnh nền (xem trước)</label>
+        <div class="bg-thumb-grid" id="bgThumbGrid"></div>
       </div>
 
       <div class="form-group">
@@ -654,6 +712,16 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzftPRvul2IJM1rCoVrhaLFfBiMiFk-y3-3rr8TgSnZ3Wk42AabAtHDyOBvBn1i6oVV/exec";
 
+    // Danh sách 5 ảnh nền đúng theo bộ ảnh PC và SP bạn vừa gửi
+    const BG_LIST = [
+      { id: "", name: "Không dùng ảnh", pc: "", sp: "", color: "#f1f5f9" },
+      { id: "1", name: "Snoopy & Hóa học", pc: "main bg 1.jpg", sp: "main bg 1 sp.jpg", color: "#f7f4ec" },
+      { id: "2", name: "Mèo ngủ / Gấu ghi chú", pc: "main bg 2.jpg", sp: "main bg 2 sp.jpg", color: "#cfe0eb" },
+      { id: "3", name: "Hóa học / Ếch xanh", pc: "main bg 3.jpg", sp: "main bg 3 sp.jpg", color: "#d5e8ea" },
+      { id: "4", name: "Màu hồng pastel", pc: "main bg 4.jpg", sp: "main bg 4 sp.jpg", color: "#fce8ee" },
+      { id: "5", name: "Đầm sen / Khoa học", pc: "main bg 5.png", sp: "main bg 5 sp.jpg", color: "#c8e6df" }
+    ];
+
     let STATE = {
       user: null,
       config: {},
@@ -667,11 +735,15 @@
 
     const DEFAULT_THEME = {
       bgColor: "#f1f5f9",
-      bgImg: "",
+      bgId: "",
       textColor: "#0f172a",
       font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       size: "14px"
     };
+
+    function isMobileView() {
+      return window.innerWidth <= 768;
+    }
 
     function getTheme() {
       try {
@@ -681,37 +753,61 @@
       }
     }
 
+    function renderBgThumbnails() {
+      const grid = document.getElementById("bgThumbGrid");
+      if (!grid) return;
+      const t = getTheme();
+      const mobile = isMobileView();
+      grid.innerHTML = BG_LIST.map(item => {
+        const active = (t.bgId || "") === item.id ? "active" : "";
+        if (!item.id) {
+          return `<button type="button" class="bg-thumb ${active}" onclick="setBg('${item.color}','')">
+            <div class="bg-none-box">Màu trơn</div>
+            <span>${item.name}</span>
+          </button>`;
+        }
+        const imgFile = mobile ? item.sp : item.pc;
+        return `<button type="button" class="bg-thumb ${active}" onclick="setBg('${item.color}','${item.id}')">
+          <img src="${encodeURI(imgFile)}" alt="${item.name}" loading="lazy" />
+          <span>${item.name}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function applyBackgroundImage(bgId) {
+      const item = BG_LIST.find(x => x.id === bgId);
+      if (!item || !item.id) {
+        document.body.style.backgroundImage = "none";
+        return;
+      }
+      const target = isMobileView() ? item.sp : item.pc;
+      document.body.style.backgroundImage = `url('${encodeURI(target)}')`;
+    }
+
     function applyTheme(t) {
       document.documentElement.style.setProperty("--bg", t.bgColor);
       document.documentElement.style.setProperty("--text", t.textColor);
       document.documentElement.style.setProperty("--font-family", t.font);
       document.documentElement.style.setProperty("--base-size", t.size);
 
-      // Nếu chọn chữ trắng thì làm nền thẻ tối hơn để dễ đọc
       if (t.textColor.toLowerCase() === "#ffffff") {
         document.documentElement.style.setProperty("--card", "rgba(15, 23, 42, 0.86)");
       } else {
         document.documentElement.style.setProperty("--card", "rgba(255, 255, 255, 0.94)");
       }
 
-      if (t.bgImg) {
-        document.body.style.backgroundImage = `url('${encodeURI(t.bgImg)}')`;
-      } else {
-        document.body.style.backgroundImage = "none";
-      }
-
-      const bgSel = document.getElementById("bgImgSelect");
-      if (bgSel) bgSel.value = t.bgImg || "";
+      applyBackgroundImage(t.bgId || "");
       const fSel = document.getElementById("fontSelect");
       if (fSel) fSel.value = t.font || DEFAULT_THEME.font;
 
       localStorage.setItem("hoa_theme", JSON.stringify(t));
+      renderBgThumbnails();
     }
 
-    function setBg(color, img) {
+    function setBg(color, bgId) {
       const t = getTheme();
       t.bgColor = color;
-      t.bgImg = img;
+      t.bgId = bgId;
       applyTheme(t);
     }
     function setTextColor(color) {
@@ -733,10 +829,23 @@
       applyTheme({ ...DEFAULT_THEME });
     }
     function openThemeModal() {
+      renderBgThumbnails();
       document.getElementById("themeModal").classList.remove("hidden");
     }
     function closeThemeModal() {
       document.getElementById("themeModal").classList.add("hidden");
+    }
+
+    window.addEventListener("resize", () => {
+      const t = getTheme();
+      if (t.bgId) applyBackgroundImage(t.bgId);
+      if (!document.getElementById("themeModal").classList.contains("hidden")) {
+        renderBgThumbnails();
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById("mainNav").classList.toggle("open");
     }
 
     // --- KHỞI TẠO ---
@@ -945,6 +1054,8 @@
     function switchTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== `tab-${name}`));
+      const nav = document.getElementById("mainNav");
+      if (nav) nav.classList.remove("open");
     }
 
     // --- LÍ THUYẾT / BÀI TẬP / THI THỬ ---
