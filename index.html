@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Hóa học THPT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    /* LOGIN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .login-card h1 { font-size: 22px; margin-bottom: 6px; color: var(--primary); }
+    .login-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-full { width: 100%; }
+    .err-msg { color: var(--danger); font-size: 13px; margin-top: 10px; }
+
+    /* HEADER & NAV */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--primary); }
+    .user-info { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    nav.tabs {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* MAIN */
+    main { max-width: 1360px; margin: 20px auto; padding: 0 20px 40px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .doc-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #dbeafe;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    .filter-bar select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+
+    /* SPLIT SCREEN */
+    .split-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 16px;
+      height: calc(100vh - 180px);
+      min-height: 540px;
+    }
+    @media (max-width: 900px) {
+      .split-wrap { grid-template-columns: 1fr; height: auto; }
+      .pdf-frame { height: 500px; }
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #e2e8f0;
+    }
+    .sheet-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .timer-box {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ans-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 14px;
+    }
+    .ans-row .qnum { width: 48px; font-weight: 700; }
+    .opt-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      background: #fff;
+    }
+    .opt-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-pill.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-pill.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+    /* QUIZ */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .quiz-q img { max-width: 100%; border-radius: 8px; margin: 10px 0; border: 1px solid var(--border); }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .quiz-opt.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .quiz-opt.correct { border-color: var(--success); background: #dcfce7; }
+    .quiz-opt.wrong { border-color: var(--danger); background: #fee2e2; }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .short-input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 160px;
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; }
+    .score-banner {
+      padding: 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1 id="loginTitle">Ôn tập Hóa học THPT</h1>
+      <p>Đăng nhập bằng Email và Mã PIN được giáo viên cấp để bắt đầu học.</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="vd: hs1@vinschool.edu.vn" />
+      </div>
+      <div class="form-group">
+        <label>Mã PIN</label>
+        <input type="password" id="loginPin" placeholder="Nhập mã PIN" />
+      </div>
+      <button class="btn btn-primary btn-full" id="btnLogin" onclick="handleLogin()">Đăng nhập</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- GIAO DIỆN CHÍNH -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand" id="webTitle">Ôn tập Hóa học THPT</div>
+        <div class="user-info">
+          <span id="userLabel"></span>
+          <button class="btn btn-outline" onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Trang chủ</button>
+        <button class="tab-btn" data-tab="lithuyet" onclick="switchTab('lithuyet')">Lí thuyết</button>
+        <button class="tab-btn" data-tab="baitap" onclick="switchTab('baitap')">Bài tập ôn tập</button>
+        <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">Quiz theo chương</button>
+        <button class="tab-btn" data-tab="thithu" onclick="switchTab('thithu')">Thi thử</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TAB 1: TRANG CHỦ -->
+      <section id="tab-home">
+        <div class="card">
+          <h2>Thông báo</h2>
+          <p id="homeNotice" style="margin-top:8px; color:var(--muted);"></p>
+        </div>
+        <div class="card">
+          <h3>Lịch sử làm bài gần đây của bạn</h3>
+          <div id="historyBox" style="margin-top:12px; overflow-x:auto;">Đang tải...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LÍ THUYẾT -->
+      <section id="tab-lithuyet" class="hidden">
+        <div class="filter-bar">
+          <select id="ltKhoi" onchange="renderDocList('LiThuyet')">
+            <option value="">Tất cả khối</option>
+            <option value="10">Khối 10</option>
+            <option value="11">Khối 11</option>
+            <option value="12">Khối 12</option>
+          </select>
+        </div>
+        <div id="ltList" class="grid-3"></div>
+        <div id="ltViewer" class="card hidden" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="ltViewerTitle"></strong>
+            <button class="btn btn-outline" onclick="closeLtViewer()">Đóng</button>
+          </div>
+          <iframe id="ltFrame" class="pdf-frame" style="height:75vh;" allow="autoplay"></iframe>
+        </div>
+      </section>
+
+      <!-- TAB 3: BÀI TẬP ÔN TẬP (SPLIT SCREEN) -->
+      <section id="tab-baitap" class="hidden">
+        <div id="btListWrap">
+          <div class="filter-bar">
+            <select id="btKhoi" onchange="renderDocList('BaiTap')">
+              <option value="">Tất cả khối</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+          <div id="btList" class="grid-3"></div>
+        </div>
+        <div id="btWorkWrap" class="hidden"></div>
+      </section>
+
+      <!-- TAB 4: QUIZ THEO CHƯƠNG -->
+      <section id="tab-quiz" class="hidden">
+        <div class="card">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <select id="quizKhoi" onchange="populateQuizChuong()"></select>
+            <select id="quizChuong"></select>
+            <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu làm Quiz</button>
+          </div>
+          <p id="quizHint" style="font-size:13px; color:var(--muted); margin-top:8px;"></p>
+        </div>
+        <div id="quizContainer"></div>
+      </section>
+
+      <!-- TAB 5: THI THỬ (SPLIT SCREEN + TIMER) -->
+      <section id="tab-thithu" class="hidden">
+        <div id="ttListWrap">
+          <div class="filter-bar">
+            <select id="ttKhoi" onchange="renderDocList('ThiThu')">
+              <option value="">Tất cả khối</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+          </div>
+          <div id="ttList" class="grid-3"></div>
+        </div>
+        <div id="ttWorkWrap" class="hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzftPRvul2IJM1rCoVrhaLFfBiMiFk-y3-3rr8TgSnZ3Wk42AabAtHDyOBvBn1i6oVV/exec";
+
+    let STATE = {
+      user: null,
+      config: {},
+      taiLieu: [],
+      quizMeta: {},
+      currentQuiz: [],
+      quizAnswers: {},
+      timerId: null
+    };
+
+    // --- KHỞI TẠO ---
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("hoa_user");
+      if (saved) {
+        STATE.user = JSON.parse(saved);
+        enterApp();
+      }
+    });
+
+    async function handleLogin() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pin = document.getElementById("loginPin").value.trim();
+      const err = document.getElementById("loginErr");
+      const btn = document.getElementById("btnLogin");
+      err.textContent = "";
+      if (!email || !pin) { err.textContent = "Vui lòng nhập đầy đủ Email và Mã PIN."; return; }
+
+      btn.disabled = true;
+      btn.textContent = "Đang kiểm tra...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "login", email, pin })
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          STATE.user = data.user;
+          localStorage.setItem("hoa_user", JSON.stringify(data.user));
+          enterApp();
+        } else {
+          err.textContent = data.message || "Đăng nhập thất bại.";
+        }
+      } catch (e) {
+        err.textContent = "Không kết nối được tới máy chủ. Kiểm tra lại mạng hoặc link API.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Đăng nhập";
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("hoa_user");
+      STATE.user = null;
+      clearInterval(STATE.timerId);
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    async function enterApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("userLabel").textContent =
+        `${STATE.user.hoTen} (${STATE.user.lop || "Khối " + STATE.user.khoi})`;
+
+      await Promise.all([loadInit(), loadQuizMeta(), loadHistory()]);
+    }
+
+    async function loadInit() {
+      const res = await fetch(`${API_URL}?action=init`);
+      const data = await res.json();
+      if (data.status === "ok") {
+        STATE.config = data.config || {};
+        STATE.taiLieu = data.taiLieu || [];
+        const title = STATE.config.Tieu_De_Web || "Ôn tập Hóa học THPT";
+        document.getElementById("webTitle").textContent = title;
+        document.getElementById("loginTitle").textContent = title;
+        document.title = title;
+        document.getElementById("homeNotice").textContent =
+          STATE.config.Thong_Bao_Trang_Chu || "Chào mừng các em đến với trang ôn tập Hóa học THPT!";
+        document.getElementById("quizHint").textContent =
+          `Cấu trúc mỗi lượt Quiz: ${STATE.config.So_Cau_Quiz_P1 || 8} câu trắc nghiệm, ${STATE.config.So_Cau_Quiz_P2 || 2} câu Đúng/Sai, ${STATE.config.So_Cau_Quiz_P3 || 4} câu trả lời ngắn (${STATE.config.Thoi_Gian_Quiz_Phut || 20} phút).`;
+
+        renderDocList("LiThuyet");
+        renderDocList("BaiTap");
+        renderDocList("ThiThu");
+      }
+    }
+
+    async function loadQuizMeta() {
+      const res = await fetch(`${API_URL}?action=getQuizMeta`);
+      const data = await res.json();
+      if (data.status === "ok") {
+        STATE.quizMeta = data.meta || {};
+        const sel = document.getElementById("quizKhoi");
+        sel.innerHTML = "";
+        Object.keys(STATE.quizMeta).sort().forEach(k => {
+          sel.innerHTML += `<option value="${k}">Khối ${k}</option>`;
+        });
+        populateQuizChuong();
+      }
+    }
+
+    function populateQuizChuong() {
+      const k = document.getElementById("quizKhoi").value;
+      const sel = document.getElementById("quizChuong");
+      sel.innerHTML = "";
+      (STATE.quizMeta[k] || []).forEach(c => {
+        sel.innerHTML += `<option value="${c}">${c}</option>`;
+      });
+    }
+
+    async function loadHistory() {
+      const box = document.getElementById("historyBox");
+      const res = await fetch(`${API_URL}?action=getHistory&email=${encodeURIComponent(STATE.user.email)}`);
+      const data = await res.json();
+      if (!data.history || data.history.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">Bạn chưa có bài làm nào.</p>`;
+        return;
+      }
+      let html = `<table><thead><tr><th>Thời gian</th><th>Loại bài</th><th>Mã bài</th><th>Điểm</th></tr></thead><tbody>`;
+      data.history.forEach(h => {
+        const dt = h.thoiGian ? new Date(h.thoiGian).toLocaleString("vi-VN") : "";
+        html += `<tr><td>${dt}</td><td>${h.loaiBai}</td><td>${h.maBaiTap}</td><td><strong>${h.diemSo}</strong></td></tr>`;
+      });
+      html += `</tbody></table>`;
+      box.innerHTML = html;
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== `tab-${name}`));
+    }
+
+    // --- LÍ THUYẾT / BÀI TẬP / THI THỬ ---
+    function renderDocList(loai) {
+      const prefix = loai === "LiThuyet" ? "lt" : loai === "BaiTap" ? "bt" : "tt";
+      const khoi = document.getElementById(`${prefix}Khoi`).value;
+      const list = STATE.taiLieu.filter(d => d.loai === loai && (!khoi || d.khoi === khoi));
+      const el = document.getElementById(`${prefix}List`);
+      if (list.length === 0) {
+        el.innerHTML = `<p style="color:var(--muted);">Chưa có tài liệu nào.</p>`;
+        return;
+      }
+      el.innerHTML = list.map(d => `
+        <div class="doc-item">
+          <div>
+            <span class="badge">Khối ${d.khoi}</span>
+            ${d.chuong ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${d.chuong}</span>` : ""}
+            <h4 style="margin-top:8px;">${d.tieuDe}</h4>
+          </div>
+          <button class="btn btn-primary" onclick='openDoc("${loai}", ${JSON.stringify(d.id)})'>
+            ${loai === "LiThuyet" ? "Xem tài liệu" : "Làm bài"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openDoc(loai, id) {
+      const doc = STATE.taiLieu.find(d => d.id === id);
+      if (!doc) return;
+      if (loai === "LiThuyet") {
+        document.getElementById("ltViewerTitle").textContent = doc.tieuDe;
+        document.getElementById("ltFrame").src = doc.linkPdf;
+        document.getElementById("ltViewer").classList.remove("hidden");
+        document.getElementById("ltViewer").scrollIntoView({ behavior: "smooth" });
+      } else {
+        openSplitScreen(loai, doc);
+      }
+    }
+
+    function closeLtViewer() {
+      document.getElementById("ltViewer").classList.add("hidden");
+      document.getElementById("ltFrame").src = "";
+    }
+
+    function openSplitScreen(loai, doc) {
+      const prefix = loai === "BaiTap" ? "bt" : "tt";
+      document.getElementById(`${prefix}ListWrap`).classList.add("hidden");
+      const wrap = document.getElementById(`${prefix}WorkWrap`);
+      wrap.classList.remove("hidden");
+
+      let keyObj = { p1: {}, p2: {}, p3: {} };
+      try { if (doc.dapAnJson) keyObj = JSON.parse(doc.dapAnJson); } catch (e) {}
+
+      let sheetHtml = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>${doc.tieuDe}</strong>
+          <button class="btn btn-outline" onclick="closeSplitScreen('${prefix}')">← Quay lại</button>
+        </div>
+        ${loai === "ThiThu" ? `<div class="timer-box"><span>Thời gian còn lại:</span><span id="timer-${prefix}">--:--</span></div>` : ""}
+        <div id="score-${prefix}"></div>
+      `;
+
+      const p1Keys = Object.keys(keyObj.p1 || {});
+      if (p1Keys.length) {
+        sheetHtml += `<h4>Phần I: Trắc nghiệm</h4>`;
+        p1Keys.forEach(k => {
+          sheetHtml += `<div class="ans-row" data-sec="p1" data-q="${k}">
+            <span class="qnum">Câu ${k}</span>
+            ${["A","B","C","D"].map(o => `<button class="opt-pill" onclick="pickSplit(this)">${o}</button>`).join("")}
+          </div>`;
+        });
+      }
+
+      const p2Keys = Object.keys(keyObj.p2 || {});
+      if (p2Keys.length) {
+        sheetHtml += `<h4 style="margin-top:8px;">Phần II: Đúng / Sai</h4>`;
+        p2Keys.forEach(k => {
+          sheetHtml += `<div style="padding:6px 0; border-bottom:1px dashed var(--border);">
+            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Câu ${k}</div>
+            ${["a","b","c","d"].map((sub, i) => `
+              <div class="ans-row" style="border:none; padding:2px 0;" data-sec="p2" data-q="${k}" data-sub="${i}">
+                <span class="qnum" style="width:28px;">${sub})</span>
+                <button class="opt-pill" onclick="pickSplit(this)">D</button>
+                <button class="opt-pill" onclick="pickSplit(this)">S</button>
+              </div>`).join("")}
+          </div>`;
+        });
+      }
+
+      const p3Keys = Object.keys(keyObj.p3 || {});
+      if (p3Keys.length) {
+        sheetHtml += `<h4 style="margin-top:8px;">Phần III: Trả lời ngắn</h4>`;
+        p3Keys.forEach(k => {
+          sheetHtml += `<div class="ans-row" data-sec="p3" data-q="${k}">
+            <span class="qnum">Câu ${k}</span>
+            <input class="short-input" placeholder="Nhập đáp án..." />
+          </div>`;
+        });
+      }
+
+      sheetHtml += `<button class="btn btn-primary btn-full" id="submit-${prefix}" onclick='submitSplit("${prefix}", "${loai}", ${JSON.stringify(doc.id)})'>Nộp bài & Chấm điểm</button>`;
+
+      wrap.innerHTML = `
+        <div class="split-wrap">
+          <iframe class="pdf-frame" src="${doc.linkPdf}" allow="autoplay"></iframe>
+          <div class="sheet-panel" id="panel-${prefix}">${sheetHtml}</div>
+        </div>
+      `;
+
+      if (loai === "ThiThu") {
+        startTimer(`timer-${prefix}`, parseInt(STATE.config.Thoi_Gian_Thi_Thu_Phut || 50, 10) * 60, () => {
+          const btn = document.getElementById(`submit-${prefix}`);
+          if (btn && !btn.disabled) btn.click();
+        });
+      }
+    }
+
+    function pickSplit(btn) {
+      btn.parentElement.querySelectorAll(".opt-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function closeSplitScreen(prefix) {
+      clearInterval(STATE.timerId);
+      document.getElementById(`${prefix}WorkWrap`).classList.add("hidden");
+      document.getElementById(`${prefix}WorkWrap`).innerHTML = "";
+      document.getElementById(`${prefix}ListWrap`).classList.remove("hidden");
+    }
+
+    async function submitSplit(prefix, loai, docId) {
+      clearInterval(STATE.timerId);
+      const doc = STATE.taiLieu.find(d => d.id === docId);
+      const keyObj = JSON.parse(doc.dapAnJson || '{"p1":{},"p2":{},"p3":{}}');
+      const panel = document.getElementById(`panel-${prefix}`);
+      let total = 0, correct = 0;
+
+      // Chấm P1
+      panel.querySelectorAll('.ans-row[data-sec="p1"]').forEach(row => {
+        total++;
+        const q = row.dataset.q;
+        const ans = String((keyObj.p1 || {})[q] || "").trim().toUpperCase();
+        const pickedBtn = row.querySelector(".opt-pill.selected");
+        const picked = pickedBtn ? pickedBtn.textContent : "";
+        if (picked === ans) correct++;
+        row.querySelectorAll(".opt-pill").forEach(b => {
+          if (b.textContent === ans) b.classList.add("correct");
+          else if (b.classList.contains("selected")) b.classList.add("wrong");
+        });
+      });
+
+      // Chấm P2
+      panel.querySelectorAll('.ans-row[data-sec="p2"]').forEach(row => {
+        total++;
+        const q = row.dataset.q;
+        const idx = parseInt(row.dataset.sub, 10);
+        const ans = String((keyObj.p2 || {})[q] || "")[idx] || "";
+        const pickedBtn = row.querySelector(".opt-pill.selected");
+        const picked = pickedBtn ? pickedBtn.textContent : "";
+        if (picked === ans) correct++;
+        row.querySelectorAll(".opt-pill").forEach(b => {
+          if (b.textContent === ans) b.classList.add("correct");
+          else if (b.classList.contains("selected")) b.classList.add("wrong");
+        });
+      });
+
+      // Chấm P3
+      panel.querySelectorAll('.ans-row[data-sec="p3"]').forEach(row => {
+        total++;
+        const q = row.dataset.q;
+        const ans = String((keyObj.p3 || {})[q] || "").trim().replace(",", ".");
+        const inp = row.querySelector("input");
+        const val = inp.value.trim().replace(",", ".");
+        if (val === ans && ans !== "") {
+          correct++;
+          inp.style.borderColor = "var(--success)";
+        } else {
+          inp.style.borderColor = "var(--danger)";
+          row.insertAdjacentHTML("beforeend", `<span style="font-size:12px;color:var(--success);font-weight:700;">ĐA: ${ans}</span>`);
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "0";
+      document.getElementById(`score-${prefix}`).innerHTML =
+        `<div class="score-banner">Kết quả: ${correct}/${total} ý đúng — Điểm quy đổi: ${score10}/10</div>`;
+      document.getElementById(`submit-${prefix}`).disabled = true;
+
+      await saveResult(loai, docId, score10, `${correct}/${total}`);
+    }
+
+    // --- QUIZ ---
+    async function startQuiz() {
+      const khoi = document.getElementById("quizKhoi").value;
+      const chuong = document.getElementById("quizChuong").value;
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = `<div class="card">Đang tải câu hỏi ngẫu nhiên...</div>`;
+
+      const res = await fetch(`${API_URL}?action=getQuiz&khoi=${encodeURIComponent(khoi)}&chuong=${encodeURIComponent(chuong)}`);
+      const data = await res.json();
+      if (!data.questions || data.questions.length === 0) {
+        box.innerHTML = `<div class="card">Chưa có câu hỏi nào cho mục này.</div>`;
+        return;
+      }
+
+      STATE.currentQuiz = data.questions;
+      STATE.quizAnswers = {};
+      let html = `
+        <div class="timer-box" style="margin-bottom:14px;">
+          <span>Quiz Khối ${khoi} - ${chuong}</span>
+          <span id="timer-quiz">--:--</span>
+        </div>
+        <div id="quizScore"></div>
+      `;
+
+      data.questions.forEach((q, idx) => {
+        const num = idx + 1;
+        html += `<div class="quiz-q" id="qq-${idx}">
+          <div><span class="badge">Câu ${num}</span> <span class="badge" style="background:#f1f5f9;color:#334155;">Phần ${q.phan}</span></div>
+          <div style="margin-top:8px; font-weight:600;">${q.noiDung}</div>
+          ${q.linkAnh ? `<img src="${q.linkAnh}" alt="Hình minh họa" />` : ""}
+        `;
+
+        if (q.phan === "1") {
+          ["A","B","C","D"].forEach(opt => {
+            const txt = q[opt.toLowerCase()];
+            html += `<button class="quiz-opt" data-opt="${opt}" onclick="pickQuizP1(${idx}, '${opt}', this)"><strong>${opt}.</strong> ${txt}</button>`;
+          });
+        } else if (q.phan === "2") {
+          ["a","b","c","d"].forEach((sub, sIdx) => {
+            html += `<div class="tf-row" data-sub="${sIdx}">
+              <span><strong>${sub})</strong> ${q[sub]}</span>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button class="opt-pill" onclick="pickQuizP2(${idx}, ${sIdx}, 'D', this)">Đúng</button>
+                <button class="opt-pill" onclick="pickQuizP2(${idx}, ${sIdx}, 'S', this)">Sai</button>
+              </div>
+            </div>`;
+          });
+        } else {
+          html += `<div style="margin-top:10px;">
+            <input class="short-input" placeholder="Nhập đáp án số..." oninput="STATE.quizAnswers[${idx}] = this.value.trim()" />
+          </div>`;
+        }
+        html += `<div id="qexp-${idx}" style="margin-top:8px; font-size:13px; color:var(--success);"></div></div>`;
+      });
+
+      html += `<button class="btn btn-primary btn-full" id="btnSubmitQuiz" onclick="submitQuiz('${khoi}-${chuong}')">Nộp bài Quiz</button>`;
+      box.innerHTML = html;
+
+      startTimer("timer-quiz", parseInt(STATE.config.Thoi_Gian_Quiz_Phut || 20, 10) * 60, () => {
+        const btn = document.getElementById("btnSubmitQuiz");
+        if (btn && !btn.disabled) btn.click();
+      });
+    }
+
+    function pickQuizP1(idx, opt, btn) {
+      STATE.quizAnswers[idx] = opt;
+      btn.parentElement.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function pickQuizP2(idx, sIdx, val, btn) {
+      if (!STATE.quizAnswers[idx]) STATE.quizAnswers[idx] = ["","","",""];
+      STATE.quizAnswers[idx][sIdx] = val;
+      btn.parentElement.querySelectorAll(".opt-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    async function submitQuiz(maBai) {
+      clearInterval(STATE.timerId);
+      let total = 0, correct = 0;
+
+      STATE.currentQuiz.forEach((q, idx) => {
+        const card = document.getElementById(`qq-${idx}`);
+        const exp = document.getElementById(`qexp-${idx}`);
+
+        if (q.phan === "1") {
+          total++;
+          const ans = q.dapAn.toUpperCase();
+          const picked = STATE.quizAnswers[idx] || "";
+          if (picked === ans) correct++;
+          card.querySelectorAll(".quiz-opt").forEach(b => {
+            if (b.dataset.opt === ans) b.classList.add("correct");
+            else if (b.classList.contains("selected")) b.classList.add("wrong");
+          });
+        } else if (q.phan === "2") {
+          const ansArr = q.dapAn.toUpperCase().replace(/[^DS]/g, "").split("");
+          const userArr = STATE.quizAnswers[idx] || ["","","",""];
+          card.querySelectorAll(".tf-row").forEach((row, sIdx) => {
+            total++;
+            const ans = ansArr[sIdx] || "";
+            if (userArr[sIdx] === ans) correct++;
+            row.querySelectorAll(".opt-pill").forEach(b => {
+              const code = b.textContent === "Đúng" ? "D" : "S";
+              if (code === ans) b.classList.add("correct");
+              else if (b.classList.contains("selected")) b.classList.add("wrong");
+            });
+          });
+        } else {
+          total++;
+          const ans = q.dapAn.replace(",", ".");
+          const val = String(STATE.quizAnswers[idx] || "").replace(",", ".");
+          if (val === ans && ans !== "") correct++;
+          exp.textContent = `Đáp án đúng: ${q.dapAn}` + (q.giaiThich ? ` — ${q.giaiThich}` : "");
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "0";
+      document.getElementById("quizScore").innerHTML =
+        `<div class="score-banner">Kết quả Quiz: ${correct}/${total} ý đúng — Điểm: ${score10}/10</div>`;
+      document.getElementById("btnSubmitQuiz").disabled = true;
+
+      await saveResult("Quiz", maBai, score10, `${correct}/${total}`);
+    }
+
+    // --- TIỆN ÍCH ---
+    async function saveResult(loaiBai, maBaiTap, diemSo, chiTiet) {
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submitResult",
+            email: STATE.user.email,
+            hoTen: STATE.user.hoTen,
+            loaiBai,
+            maBaiTap,
+            diemSo,
+            chiTiet
+          })
+        });
+        loadHistory();
+      } catch (e) {}
+    }
+
+    function startTimer(elId, seconds, onEnd) {
+      clearInterval(STATE.timerId);
+      let remain = seconds;
+      const tick = () => {
+        const el = document.getElementById(elId);
+        if (!el) { clearInterval(STATE.timerId); return; }
+        const m = String(Math.floor(remain / 60)).padStart(2, "0");
+        const s = String(remain % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+        if (remain <= 0) {
+          clearInterval(STATE.timerId);
+          onEnd();
+        }
+        remain--;
+      };
+      tick();
+      STATE.timerId = setInterval(tick, 1000);
+    }
+  </script>
+</body>
+</html>
