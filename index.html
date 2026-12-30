@@ -1193,13 +1193,20 @@
       const panel = document.getElementById(`panel-${prefix}`);
       let total = 0, correct = 0;
 
+      // Biến tính điểm riêng cho Thi thử
+      let scoreP1 = 0, scoreP2 = 0, scoreP3 = 0;
+      const p2CorrectByQ = {};
+
       panel.querySelectorAll('.ans-row[data-sec="p1"]').forEach(row => {
         total++;
         const q = row.dataset.q;
         const ans = String((keyObj.p1 || {})[q] || "").trim().toUpperCase();
         const pickedBtn = row.querySelector(".opt-pill.selected");
         const picked = pickedBtn ? pickedBtn.textContent : "";
-        if (picked === ans) correct++;
+        if (picked === ans) {
+          correct++;
+          scoreP1 += 0.25;
+        }
         row.querySelectorAll(".opt-pill").forEach(b => {
           if (b.textContent === ans) b.classList.add("correct");
           else if (b.classList.contains("selected")) b.classList.add("wrong");
@@ -1213,11 +1220,23 @@
         const ans = String((keyObj.p2 || {})[q] || "")[idx] || "";
         const pickedBtn = row.querySelector(".opt-pill.selected");
         const picked = pickedBtn ? pickedBtn.textContent : "";
-        if (picked === ans) correct++;
+        if (!p2CorrectByQ[q]) p2CorrectByQ[q] = 0;
+        if (picked === ans) {
+          correct++;
+          p2CorrectByQ[q]++;
+        }
         row.querySelectorAll(".opt-pill").forEach(b => {
           if (b.textContent === ans) b.classList.add("correct");
           else if (b.classList.contains("selected")) b.classList.add("wrong");
         });
+      });
+
+      // Tính điểm lũy tiến cho Phần II (Đúng/Sai)
+      Object.values(p2CorrectByQ).forEach(cnt => {
+        if (cnt === 4) scoreP2 += 1.0;
+        else if (cnt === 3) scoreP2 += 0.5;
+        else if (cnt === 2) scoreP2 += 0.25;
+        else if (cnt === 1) scoreP2 += 0.1;
       });
 
       panel.querySelectorAll('.ans-row[data-sec="p3"]').forEach(row => {
@@ -1228,6 +1247,7 @@
         const val = inp.value.trim().replace(",", ".");
         if (val === ans && ans !== "") {
           correct++;
+          scoreP3 += 0.25;
           inp.style.borderColor = "var(--success)";
         } else {
           inp.style.borderColor = "var(--danger)";
@@ -1235,12 +1255,25 @@
         }
       });
 
-      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "0";
+      let score10 = "0";
+      let chiTiet = `${correct}/${total}`;
+      let bannerText = "";
+
+      if (loai === "ThiThu") {
+        const finalScore = (scoreP1 + scoreP2 + scoreP3).toFixed(2);
+        score10 = finalScore;
+        bannerText = `Kết quả Thi thử: ${correct}/${total} ý đúng — Điểm: ${finalScore} (P1: ${scoreP1.toFixed(2)} | P2: ${scoreP2.toFixed(2)} | P3: ${scoreP3.toFixed(2)})`;
+        chiTiet = `${correct}/${total} (P1:${scoreP1.toFixed(2)}, P2:${scoreP2.toFixed(2)}, P3:${scoreP3.toFixed(2)})`;
+      } else {
+        score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "0";
+        bannerText = `Kết quả: ${correct}/${total} ý đúng — Điểm quy đổi: ${score10}/10`;
+      }
+
       document.getElementById(`score-${prefix}`).innerHTML =
-        `<div class="score-banner">Kết quả: ${correct}/${total} ý đúng — Điểm quy đổi: ${score10}/10</div>`;
+        `<div class="score-banner">${bannerText}</div>`;
       document.getElementById(`submit-${prefix}`).disabled = true;
 
-      await saveResult(loai, docId, score10, `${correct}/${total}`);
+      await saveResult(loai, docId, score10, chiTiet);
     }
 
     // --- QUIZ ---
