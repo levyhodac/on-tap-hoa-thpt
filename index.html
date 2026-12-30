@@ -4,25 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ôn tập Hóa học THPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --bg: #f1f5f9;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --success: #16a34a;
       --danger: #dc2626;
       --warn: #d97706;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --base-size: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-family);
+      font-size: var(--base-size);
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
     }
     /* LOGIN */
     .login-wrap {
@@ -35,46 +45,60 @@
     .login-card {
       background: var(--card);
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       padding: 32px;
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+      backdrop-filter: blur(6px);
+      text-align: center;
     }
-    .login-card h1 { font-size: 22px; margin-bottom: 6px; color: var(--primary); }
-    .login-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .login-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    .login-card h1 { font-size: 1.55em; margin-bottom: 6px; color: var(--primary); }
+    .login-card p { font-size: 1em; color: var(--muted); margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label { display: block; font-size: 0.93em; font-weight: 600; margin-bottom: 6px; }
     .form-group input, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 1em;
+      font-family: inherit;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border: none;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 0.95em;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       transition: 0.15s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: #fff; color: #0f172a; border: 1px solid var(--border); }
     .btn-outline:hover { background: #f8fafc; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-full { width: 100%; }
-    .err-msg { color: var(--danger); font-size: 13px; margin-top: 10px; }
+    .err-msg { color: var(--danger); font-size: 0.93em; margin-top: 10px; }
 
     /* HEADER & NAV */
     header {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -83,15 +107,28 @@
     .header-inner {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 18px; color: var(--primary); }
-    .user-info { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.25em; color: var(--primary); }
+    .user-info { display: flex; align-items: center; gap: 8px; font-size: 0.93em; flex-wrap: wrap; }
     nav.tabs {
       max-width: 1360px;
       margin: 0 auto;
@@ -105,8 +142,9 @@
       border: none;
       border-bottom: 3px solid transparent;
       padding: 10px 14px;
-      font-size: 14px;
+      font-size: 1em;
       font-weight: 600;
+      font-family: inherit;
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
@@ -117,6 +155,7 @@
     main { max-width: 1360px; margin: 20px auto; padding: 0 20px 40px; }
     .card {
       background: var(--card);
+      backdrop-filter: blur(6px);
       border-radius: 12px;
       padding: 20px;
       border: 1px solid var(--border);
@@ -126,18 +165,18 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi-card {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
     }
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-    .kpi-val { font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .kpi-label { font-size: 0.85em; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.7em; font-weight: 800; color: var(--primary); margin-top: 4px; }
     .doc-item {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
-      background: #fff;
+      background: var(--card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -145,7 +184,7 @@
     }
     .badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 0.78em;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 99px;
@@ -154,7 +193,7 @@
       margin-right: 4px;
     }
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-    .filter-bar select, .filter-bar input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 14px; }
+    .filter-bar select, .filter-bar input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 1em; font-family: inherit; }
 
     /* SPLIT SCREEN */
     .split-wrap {
@@ -176,7 +215,7 @@
       background: #e2e8f0;
     }
     .sheet-panel {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
@@ -191,7 +230,7 @@
       padding: 8px 12px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 1em;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -202,16 +241,18 @@
       gap: 8px;
       padding: 6px 0;
       border-bottom: 1px dashed #e2e8f0;
-      font-size: 14px;
+      font-size: 1em;
     }
-    .ans-row .qnum { width: 48px; font-weight: 700; }
+    .ans-row .qnum { width: 52px; font-weight: 700; }
     .opt-pill {
       padding: 4px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 0.92em;
+      font-family: inherit;
       background: #fff;
+      color: #0f172a;
     }
     .opt-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .opt-pill.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
@@ -223,7 +264,7 @@
       border-radius: 10px;
       padding: 16px;
       margin-bottom: 14px;
-      background: #fff;
+      background: var(--card);
     }
     .quiz-q img { max-width: 100%; border-radius: 8px; margin: 10px 0; border: 1px solid var(--border); }
     .quiz-opt {
@@ -235,8 +276,10 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
+      color: #0f172a;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 1em;
+      font-family: inherit;
     }
     .quiz-opt.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
     .quiz-opt.correct { border-color: var(--success); background: #dcfce7; }
@@ -254,11 +297,12 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       width: 160px;
-      font-size: 14px;
+      font-size: 1em;
+      font-family: inherit;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.96em; }
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; font-weight: 700; }
+    th { background: rgba(248, 250, 252, 0.9); font-weight: 700; color: #0f172a; }
     .score-banner {
       padding: 14px;
       border-radius: 10px;
@@ -268,6 +312,46 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
+
+    /* THEME MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card h3 { font-size: 1.25em; margin-bottom: 14px; color: var(--primary); }
+    .swatch-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .swatch {
+      padding: 7px 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88em;
+      font-weight: 600;
+      background: #fff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29,78,216,0.2); }
+    .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); display: inline-block; }
   </style>
 </head>
 <body>
@@ -275,6 +359,7 @@
   <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
+      <img src="logo.png" alt="Logo" class="login-logo" onerror="this.style.display='none'" />
       <h1 id="loginTitle">Ôn tập Hóa học THPT</h1>
       <p>Đăng nhập bằng Email và Mã PIN được giáo viên cấp để bắt đầu học.</p>
       <div class="form-group">
@@ -294,9 +379,13 @@
   <div id="appView" class="hidden">
     <header>
       <div class="header-inner">
-        <div class="brand" id="webTitle">Ôn tập Hóa học THPT</div>
+        <div class="brand-wrap">
+          <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
+          <div class="brand" id="webTitle">Ôn tập Hóa học THPT</div>
+        </div>
         <div class="user-info">
-          <span id="userLabel"></span>
+          <span id="userLabel" style="color:#0f172a;font-weight:600;"></span>
+          <button class="btn btn-outline" onclick="openThemeModal()">🎨 Giao diện</button>
           <button class="btn btn-outline" onclick="logout()">Đăng xuất</button>
         </div>
       </div>
@@ -367,7 +456,7 @@
             <select id="quizChuong"></select>
             <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu làm Quiz</button>
           </div>
-          <p id="quizHint" style="font-size:13px; color:var(--muted); margin-top:8px;"></p>
+          <p id="quizHint" style="font-size:0.93em; color:var(--muted); margin-top:8px;"></p>
         </div>
         <div id="quizContainer"></div>
       </section>
@@ -435,6 +524,74 @@
     </main>
   </div>
 
+  <!-- MODAL TÙY CHỈNH GIAO DIỆN -->
+  <div id="themeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeThemeModal()">
+    <div class="modal-card">
+      <h3>🎨 Tùy chỉnh giao diện</h3>
+
+      <div class="form-group">
+        <label>Màu nền (Pastel)</label>
+        <div class="swatch-grid" id="bgColorSwatches">
+          <button class="swatch" onclick="setBg('#f1f5f9','')"><span class="dot" style="background:#f1f5f9"></span>Mặc định</button>
+          <button class="swatch" onclick="setBg('#e0f2fe','')"><span class="dot" style="background:#e0f2fe"></span>Xanh dương</button>
+          <button class="swatch" onclick="setBg('#dcfce7','')"><span class="dot" style="background:#dcfce7"></span>Xanh lục</button>
+          <button class="swatch" onclick="setBg('#fce7f3','')"><span class="dot" style="background:#fce7f3"></span>Hồng</button>
+          <button class="swatch" onclick="setBg('#fef9c3','')"><span class="dot" style="background:#fef9c3"></span>Vàng</button>
+          <button class="swatch" onclick="setBg('#ede9fe','')"><span class="dot" style="background:#ede9fe"></span>Tím</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Hoặc chọn ảnh nền</label>
+        <select id="bgImgSelect" onchange="setBg('#f1f5f9', this.value)">
+          <option value="">-- Không dùng ảnh nền --</option>
+          <option value="main bg 1.jpg">Hóa học vintage</option>
+          <option value="main bg 2.jpg">Sóng nước xanh</option>
+          <option value="main bg 3.jpg">Snoopy đọc sách</option>
+          <option value="main bg 4.jpg">Bàn học hồng</option>
+          <option value="main bg 5.jpg">Bé mèo gục máy tính</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Màu chữ</label>
+        <div class="swatch-grid" id="textColorSwatches">
+          <button class="swatch" onclick="setTextColor('#0f172a')"><span class="dot" style="background:#0f172a"></span>Mặc định</button>
+          <button class="swatch" onclick="setTextColor('#5c3a21')"><span class="dot" style="background:#5c3a21"></span>Nâu</button>
+          <button class="swatch" onclick="setTextColor('#000000')"><span class="dot" style="background:#000000"></span>Đen</button>
+          <button class="swatch" onclick="setTextColor('#1e3a8a')"><span class="dot" style="background:#1e3a8a"></span>Xanh dương đậm</button>
+          <button class="swatch" onclick="setTextColor('#9d174d')"><span class="dot" style="background:#9d174d"></span>Hồng đậm</button>
+          <button class="swatch" onclick="setTextColor('#ffffff')"><span class="dot" style="background:#ffffff"></span>Trắng</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Font chữ</label>
+        <select id="fontSelect" onchange="setFont(this.value)">
+          <option value='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>Mặc định</option>
+          <option value='Verdana, Geneva, sans-serif'>Verdana</option>
+          <option value='"Roboto", sans-serif'>Roboto</option>
+          <option value='Arial, Helvetica, sans-serif'>Arial</option>
+          <option value='"Times New Roman", Times, serif'>Times New Roman</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Cỡ chữ</label>
+        <div class="swatch-grid">
+          <button class="swatch" onclick="setFontSize('13px')">Nhỏ</button>
+          <button class="swatch" onclick="setFontSize('14px')">Vừa (Mặc định)</button>
+          <button class="swatch" onclick="setFontSize('16px')">To</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px;">
+        <button class="btn btn-outline" onclick="resetTheme()">Khôi phục mặc định</button>
+        <button class="btn btn-primary" onclick="closeThemeModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzftPRvul2IJM1rCoVrhaLFfBiMiFk-y3-3rr8TgSnZ3Wk42AabAtHDyOBvBn1i6oVV/exec";
 
@@ -449,8 +606,83 @@
       timerId: null
     };
 
+    const DEFAULT_THEME = {
+      bgColor: "#f1f5f9",
+      bgImg: "",
+      textColor: "#0f172a",
+      font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      size: "14px"
+    };
+
+    function getTheme() {
+      try {
+        return { ...DEFAULT_THEME, ...JSON.parse(localStorage.getItem("hoa_theme") || "{}") };
+      } catch (e) {
+        return { ...DEFAULT_THEME };
+      }
+    }
+
+    function applyTheme(t) {
+      document.documentElement.style.setProperty("--bg", t.bgColor);
+      document.documentElement.style.setProperty("--text", t.textColor);
+      document.documentElement.style.setProperty("--font-family", t.font);
+      document.documentElement.style.setProperty("--base-size", t.size);
+
+      // Nếu chọn chữ trắng thì làm nền thẻ tối hơn để dễ đọc
+      if (t.textColor.toLowerCase() === "#ffffff") {
+        document.documentElement.style.setProperty("--card", "rgba(15, 23, 42, 0.86)");
+      } else {
+        document.documentElement.style.setProperty("--card", "rgba(255, 255, 255, 0.94)");
+      }
+
+      if (t.bgImg) {
+        document.body.style.backgroundImage = `url('${encodeURI(t.bgImg)}')`;
+      } else {
+        document.body.style.backgroundImage = "none";
+      }
+
+      const bgSel = document.getElementById("bgImgSelect");
+      if (bgSel) bgSel.value = t.bgImg || "";
+      const fSel = document.getElementById("fontSelect");
+      if (fSel) fSel.value = t.font || DEFAULT_THEME.font;
+
+      localStorage.setItem("hoa_theme", JSON.stringify(t));
+    }
+
+    function setBg(color, img) {
+      const t = getTheme();
+      t.bgColor = color;
+      t.bgImg = img;
+      applyTheme(t);
+    }
+    function setTextColor(color) {
+      const t = getTheme();
+      t.textColor = color;
+      applyTheme(t);
+    }
+    function setFont(font) {
+      const t = getTheme();
+      t.font = font;
+      applyTheme(t);
+    }
+    function setFontSize(size) {
+      const t = getTheme();
+      t.size = size;
+      applyTheme(t);
+    }
+    function resetTheme() {
+      applyTheme({ ...DEFAULT_THEME });
+    }
+    function openThemeModal() {
+      document.getElementById("themeModal").classList.remove("hidden");
+    }
+    function closeThemeModal() {
+      document.getElementById("themeModal").classList.add("hidden");
+    }
+
     // --- KHỞI TẠO ---
     window.addEventListener("DOMContentLoaded", () => {
+      applyTheme(getTheme());
       const saved = localStorage.getItem("hoa_user");
       if (saved) {
         STATE.user = JSON.parse(saved);
@@ -588,7 +820,6 @@
         }
         STATE.allHistory = data.history || [];
 
-        // Cập nhật dropdown Lớp
         const lopSel = document.getElementById("gvLop");
         const currentLop = lopSel.value;
         const lops = Array.from(new Set(STATE.allHistory.map(r => r.lop).filter(Boolean))).sort();
@@ -615,7 +846,6 @@
         return matchQ && matchKhoi && matchLop && matchLoai;
       });
 
-      // KPIs
       const uniqueEmails = new Set(filtered.map(r => r.email.toLowerCase()).filter(Boolean));
       const scores = filtered.map(r => parseFloat(String(r.diemSo).replace(",", "."))).filter(n => !isNaN(n));
       const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : "0.00";
@@ -734,7 +964,7 @@
         sheetHtml += `<h4 style="margin-top:8px;">Phần II: Đúng / Sai</h4>`;
         p2Keys.forEach(k => {
           sheetHtml += `<div style="padding:6px 0; border-bottom:1px dashed var(--border);">
-            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Câu ${k}</div>
+            <div style="font-weight:700; margin-bottom:4px;">Câu ${k}</div>
             ${["a","b","c","d"].map((sub, i) => `
               <div class="ans-row" style="border:none; padding:2px 0;" data-sec="p2" data-q="${k}" data-sub="${i}">
                 <span class="qnum" style="width:28px;">${sub})</span>
@@ -792,7 +1022,6 @@
       const panel = document.getElementById(`panel-${prefix}`);
       let total = 0, correct = 0;
 
-      // Chấm P1
       panel.querySelectorAll('.ans-row[data-sec="p1"]').forEach(row => {
         total++;
         const q = row.dataset.q;
@@ -806,7 +1035,6 @@
         });
       });
 
-      // Chấm P2
       panel.querySelectorAll('.ans-row[data-sec="p2"]').forEach(row => {
         total++;
         const q = row.dataset.q;
@@ -821,7 +1049,6 @@
         });
       });
 
-      // Chấm P3
       panel.querySelectorAll('.ans-row[data-sec="p3"]').forEach(row => {
         total++;
         const q = row.dataset.q;
@@ -833,7 +1060,7 @@
           inp.style.borderColor = "var(--success)";
         } else {
           inp.style.borderColor = "var(--danger)";
-          row.insertAdjacentHTML("beforeend", `<span style="font-size:12px;color:var(--success);font-weight:700;">ĐA: ${ans}</span>`);
+          row.insertAdjacentHTML("beforeend", `<span style="font-size:0.86em;color:var(--success);font-weight:700;">ĐA: ${ans}</span>`);
         }
       });
 
@@ -897,7 +1124,7 @@
             <input class="short-input" placeholder="Nhập đáp án số..." oninput="STATE.quizAnswers[${idx}] = this.value.trim()" />
           </div>`;
         }
-        html += `<div id="qexp-${idx}" style="margin-top:8px; font-size:13px; color:var(--success);"></div></div>`;
+        html += `<div id="qexp-${idx}" style="margin-top:8px; font-size:0.93em; color:var(--success);"></div></div>`;
       });
 
       html += `<button class="btn btn-primary btn-full" id="btnSubmitQuiz" onclick="submitQuiz('${khoi}-${chuong}')">Nộp bài Quiz</button>`;
