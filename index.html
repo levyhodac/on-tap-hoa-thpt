@@ -124,6 +124,15 @@
     }
     .hidden { display: none !important; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 4px; }
     .doc-item {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -145,7 +154,7 @@
       margin-right: 4px;
     }
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-    .filter-bar select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+    .filter-bar select, .filter-bar input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 14px; }
 
     /* SPLIT SCREEN */
     .split-wrap {
@@ -297,6 +306,7 @@
         <button class="tab-btn" data-tab="baitap" onclick="switchTab('baitap')">Bài tập ôn tập</button>
         <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">Quiz theo chương</button>
         <button class="tab-btn" data-tab="thithu" onclick="switchTab('thithu')">Thi thử</button>
+        <button class="tab-btn hidden" id="tabBtn-gv" data-tab="gv" onclick="switchTab('gv')">Quản lý HS</button>
       </nav>
     </header>
 
@@ -377,6 +387,51 @@
         </div>
         <div id="ttWorkWrap" class="hidden"></div>
       </section>
+
+      <!-- TAB 6: QUẢN LÝ HỌC SINH (CHỈ DÀNH CHO GV) -->
+      <section id="tab-gv" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng lượt làm bài</div>
+            <div class="kpi-val" id="gvTotalAttempts">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Số học sinh đã làm</div>
+            <div class="kpi-val" id="gvUniqueStudents">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Điểm trung bình</div>
+            <div class="kpi-val" id="gvAvgScore">0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Điểm cao nhất</div>
+            <div class="kpi-val" id="gvMaxScore">0.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="gvSearch" placeholder="Tìm theo tên hoặc email..." oninput="renderTeacherTable()" style="min-width:220px;" />
+            <select id="gvKhoi" onchange="renderTeacherTable()">
+              <option value="">Tất cả khối</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <select id="gvLop" onchange="renderTeacherTable()">
+              <option value="">Tất cả lớp</option>
+            </select>
+            <select id="gvLoai" onchange="renderTeacherTable()">
+              <option value="">Tất cả loại bài</option>
+              <option value="BaiTap">Bài tập</option>
+              <option value="Quiz">Quiz</option>
+              <option value="ThiThu">Thi thử</option>
+            </select>
+            <button class="btn btn-outline" onclick="loadAllHistory()">↻ Làm mới</button>
+          </div>
+          <div id="gvTableBox" style="overflow-x:auto;">Đang tải dữ liệu...</div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -390,6 +445,7 @@
       quizMeta: {},
       currentQuiz: [],
       quizAnswers: {},
+      allHistory: [],
       timerId: null
     };
 
@@ -436,7 +492,9 @@
     function logout() {
       localStorage.removeItem("hoa_user");
       STATE.user = null;
+      STATE.allHistory = [];
       clearInterval(STATE.timerId);
+      document.getElementById("tabBtn-gv").classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
     }
@@ -444,10 +502,16 @@
     async function enterApp() {
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
+      const roleTag = (STATE.user.quyen || "").toUpperCase() === "GV" ? " • Giáo viên" : "";
       document.getElementById("userLabel").textContent =
-        `${STATE.user.hoTen} (${STATE.user.lop || "Khối " + STATE.user.khoi})`;
+        `${STATE.user.hoTen} (${STATE.user.lop || "Khối " + STATE.user.khoi}${roleTag})`;
 
-      await Promise.all([loadInit(), loadQuizMeta(), loadHistory()]);
+      const isGV = (STATE.user.quyen || "").toUpperCase() === "GV";
+      document.getElementById("tabBtn-gv").classList.toggle("hidden", !isGV);
+
+      const tasks = [loadInit(), loadQuizMeta(), loadHistory()];
+      if (isGV) tasks.push(loadAllHistory());
+      await Promise.all(tasks);
     }
 
     async function loadInit() {
@@ -506,6 +570,84 @@
       data.history.forEach(h => {
         const dt = h.thoiGian ? new Date(h.thoiGian).toLocaleString("vi-VN") : "";
         html += `<tr><td>${dt}</td><td>${h.loaiBai}</td><td>${h.maBaiTap}</td><td><strong>${h.diemSo}</strong></td></tr>`;
+      });
+      html += `</tbody></table>`;
+      box.innerHTML = html;
+    }
+
+    // --- QUẢN LÝ HỌC SINH (GV) ---
+    async function loadAllHistory() {
+      const box = document.getElementById("gvTableBox");
+      box.innerHTML = `<p style="color:var(--muted);">Đang tải dữ liệu...</p>`;
+      try {
+        const res = await fetch(`${API_URL}?action=getAllHistory&email=${encodeURIComponent(STATE.user.email)}`);
+        const data = await res.json();
+        if (data.status !== "ok") {
+          box.innerHTML = `<p style="color:var(--danger);">${data.message || "Không tải được dữ liệu."}</p>`;
+          return;
+        }
+        STATE.allHistory = data.history || [];
+
+        // Cập nhật dropdown Lớp
+        const lopSel = document.getElementById("gvLop");
+        const currentLop = lopSel.value;
+        const lops = Array.from(new Set(STATE.allHistory.map(r => r.lop).filter(Boolean))).sort();
+        lopSel.innerHTML = `<option value="">Tất cả lớp</option>` + lops.map(l => `<option value="${l}">${l}</option>`).join("");
+        if (lops.includes(currentLop)) lopSel.value = currentLop;
+
+        renderTeacherTable();
+      } catch (e) {
+        box.innerHTML = `<p style="color:var(--danger);">Lỗi kết nối khi tải lịch sử học sinh.</p>`;
+      }
+    }
+
+    function renderTeacherTable() {
+      const q = document.getElementById("gvSearch").value.trim().toLowerCase();
+      const khoi = document.getElementById("gvKhoi").value;
+      const lop = document.getElementById("gvLop").value;
+      const loai = document.getElementById("gvLoai").value;
+
+      const filtered = STATE.allHistory.filter(r => {
+        const matchQ = !q || r.hoTen.toLowerCase().includes(q) || r.email.toLowerCase().includes(q);
+        const matchKhoi = !khoi || r.khoi === khoi;
+        const matchLop = !lop || r.lop === lop;
+        const matchLoai = !loai || r.loaiBai === loai;
+        return matchQ && matchKhoi && matchLop && matchLoai;
+      });
+
+      // KPIs
+      const uniqueEmails = new Set(filtered.map(r => r.email.toLowerCase()).filter(Boolean));
+      const scores = filtered.map(r => parseFloat(String(r.diemSo).replace(",", "."))).filter(n => !isNaN(n));
+      const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : "0.00";
+      const max = scores.length ? Math.max(...scores).toFixed(2) : "0.00";
+
+      document.getElementById("gvTotalAttempts").textContent = filtered.length;
+      document.getElementById("gvUniqueStudents").textContent = uniqueEmails.size;
+      document.getElementById("gvAvgScore").textContent = avg;
+      document.getElementById("gvMaxScore").textContent = max;
+
+      const box = document.getElementById("gvTableBox");
+      if (filtered.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">Không có dữ liệu phù hợp bộ lọc.</p>`;
+        return;
+      }
+
+      let html = `<table><thead><tr>
+        <th>Thời gian</th><th>Họ tên</th><th>Lớp</th><th>Khối</th><th>Email</th><th>Loại bài</th><th>Mã bài</th><th>Điểm</th><th>Chi tiết</th>
+      </tr></thead><tbody>`;
+      filtered.forEach(h => {
+        const dt = h.thoiGian ? new Date(h.thoiGian).toLocaleString("vi-VN") : "";
+        html += `<tr>
+          <td>${dt}</td>
+          <td><strong>${h.hoTen}</strong></td>
+          <td>${h.lop || "-"}</td>
+          <td>${h.khoi || "-"}</td>
+          <td>${h.email}</td>
+          <td><span class="badge">${h.loaiBai}</span></td>
+          <td>${h.maBaiTap}</td>
+          <td><strong>${h.diemSo}</strong></td>
+          <td>${h.chiTiet || ""}</td>
+        </tr>`;
       });
       html += `</tbody></table>`;
       box.innerHTML = html;
@@ -843,6 +985,7 @@
           })
         });
         loadHistory();
+        if ((STATE.user.quyen || "").toUpperCase() === "GV") loadAllHistory();
       } catch (e) {}
     }
 
