@@ -27,13 +27,22 @@
       font-family: var(--font-family);
       font-size: var(--base-size);
       background-color: var(--bg);
-      background-size: contain;        /* Giữ nguyên tỉ lệ, hiện đủ 100% hình */
+      background-size: contain;
       background-repeat: no-repeat;
       background-position: center bottom;
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+    }
+
+    /* Tự động tối ưu khi mở trên điện thoại */
+    @media (max-width: 768px) {
+      body {
+        background-size: cover;
+        background-position: center center;
+        background-attachment: scroll;
+      }
     }
     /* LOGIN */
     .login-wrap {
@@ -544,13 +553,13 @@
 
       <div class="form-group">
         <label>Hoặc chọn ảnh nền</label>
-        <select id="bgImgSelect" onchange="setBg('#f1f5f9', this.value)">
-          <option value="">-- Không dùng ảnh nền --</option>
-          <option value="main bg 1.jpg">Hóa học vintage</option>
-          <option value="main bg 2.jpg">Sóng nước xanh</option>
-          <option value="main bg 3.jpg">Snoopy đọc sách</option>
-          <option value="main bg 4.jpg">Bàn học hồng</option>
-          <option value="main bg 5.jpg">Bé mèo gục máy tính</option>
+        <select id="bgImgSelect" onchange="const opt = this.options[this.selectedIndex]; setBg(opt.dataset.color || '#f1f5f9', this.value)">
+          <option value="" data-color="#f1f5f9">-- Không dùng ảnh nền --</option>
+          <option value="main bg 1.jpg" data-color="#e8e4dc">Hóa học vintage</option>
+          <option value="main bg 2.jpg" data-color="#d8eef8">Sóng nước xanh</option>
+          <option value="main bg 3.jpg" data-color="#f5f0e6">Snoopy đọc sách</option>
+          <option value="main bg 4.jpg" data-color="#fae3e1">Bàn học hồng</option>
+          <option value="main bg 5.jpg" data-color="#f4f1ea">Bé mèo gục máy tính</option>
         </select>
       </div>
 
