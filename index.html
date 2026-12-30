@@ -39,8 +39,9 @@
     @media (max-width: 768px) {
       body {
         background-size: cover;
-        background-position: center center;
+        background-position: center top;
         background-attachment: scroll;
+        min-height: 100dvh;
       }
     }
 
@@ -171,9 +172,9 @@
       display: none;
       align-items: center;
       gap: 6px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
+      background: #bfdbfe;      /* Xanh dương pastel */
+      color: #1e3a8a;           /* Chữ xanh dương đậm cho dễ đọc */
+      border: 1px solid #93c5fd;
       border-radius: 8px;
       padding: 8px 14px;
       font-size: 0.95em;
@@ -715,11 +716,11 @@
     // Danh sách 5 ảnh nền đúng theo bộ ảnh PC và SP bạn vừa gửi
     const BG_LIST = [
       { id: "", name: "Không dùng ảnh", pc: "", sp: "", color: "#f1f5f9" },
-      { id: "1", name: "Snoopy & Hóa học", pc: "main bg 1.jpg", sp: "main bg 1 sp.png", color: "#f7f4ec" },
-      { id: "2", name: "Mèo ngủ / Gấu ghi chú", pc: "main bg 2.jpg", sp: "main bg 2 sp.jpg", color: "#cfe0eb" },
-      { id: "3", name: "Hóa học / Ếch xanh", pc: "main bg 3.jpg", sp: "main bg 3 sp.png", color: "#d5e8ea" },
-      { id: "4", name: "Màu hồng pastel", pc: "main bg 4.png", sp: "main bg 4 sp.png", color: "#fce8ee" },
-      { id: "5", name: "Đầm sen / Khoa học", pc: "main bg 5.png", sp: "main bg 5 sp.jpg", color: "#c8e6df" }
+      { id: "1", name: "Snoopy & Hóa học", pc: "main bg 1.jpg", sp: "main bg 1 sp.png?v=3", color: "#f7f4ec" },
+      { id: "2", name: "Mèo ngủ / Gấu ghi chú", pc: "main bg 2.jpg", sp: "main bg 2 sp.jpg?v=3", color: "#cfe0eb" },
+      { id: "3", name: "Hóa học / Ếch xanh", pc: "main bg 3.jpg", sp: "main bg 3 sp.png?v=3", color: "#d5e8ea" },
+      { id: "4", name: "Màu hồng pastel", pc: "main bg 4.png", sp: "main bg 4 sp.png?v=3", color: "#fce8ee" },
+      { id: "5", name: "Đầm sen / Khoa học", pc: "main bg 5.png", sp: "main bg 5 sp.jpg?v=3", color: "#c8e6df" }
     ];
 
     let STATE = {
